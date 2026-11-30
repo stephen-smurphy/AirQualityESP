@@ -14,6 +14,7 @@ This project is an air quality monitoring device built using the ESP32-C6 chip a
 - Measures indoor air quality
 - Communicates with sensors via I2C bus
 - Custom sensor service and MQTT service collect and send data independently using FreeRTOS tasks
+- Waits up to 10 seconds for Wi-Fi before continuing startup and retrying in the background
 - Publishes sensor data to an MQTT broker
 - SGP30 sensor is fed absolute humidity which is calculated from the SHT3X measurements for more accurate Air Quality measurements
 - SGP30 baseline value stored on NVS on ESP32 and restored to the sensor on startup to prevent long term drift

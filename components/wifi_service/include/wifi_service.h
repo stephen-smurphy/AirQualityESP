@@ -10,9 +10,9 @@
 #include <stdbool.h>
 
 /**
-* @brief Initialises the wifi event handler, configures the device as a station and waits for a connection to be established
+* @brief Starts Wi-Fi and waits up to 10 seconds for a connection; retries continue in the background
 *
-* @return esp_err_t The esp error code
+* @return esp_err_t ESP_OK if Wi-Fi started, including when the connection times out; otherwise an initialization error
 */
 esp_err_t wifi_service_start(void);
 
