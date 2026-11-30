@@ -8,6 +8,7 @@
 #include "esp_err.h"
 
 #define WIFI_CONNECTED_BIT BIT0
+#define WIFI_CONNECT_TIMEOUT_MS 10000
 
 static const char *TAG = "wifi_service";
 
@@ -95,15 +96,19 @@ esp_err_t wifi_service_start(void) {
     ESP_LOGI(TAG, "Waiting for Wi-Fi connection...");
     ESP_LOGI(TAG, "SSID: %s Password: %s", wifi_config.sta.ssid, wifi_config.sta.password);
 
-    xEventGroupWaitBits(
+    EventBits_t bits = xEventGroupWaitBits(
         wifi_event_group,
         WIFI_CONNECTED_BIT,
         pdFALSE,
         pdTRUE,
-        portMAX_DELAY
+        pdMS_TO_TICKS(WIFI_CONNECT_TIMEOUT_MS)
     );
 
-    ESP_LOGI(TAG, "Wi-Fi connected");
+    if (bits & WIFI_CONNECTED_BIT) {
+        ESP_LOGI(TAG, "Wi-Fi connected");
+    } else {
+        ESP_LOGW(TAG, "Wi-Fi connection timed out; continuing startup while retrying");
+    }
 
     return ESP_OK;
 }
